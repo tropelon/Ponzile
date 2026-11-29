@@ -548,3 +548,19 @@ content:
             type: string
             required: true
             description: পুরো ঠিকানা লিখুন, শুরুতে https:// সহ।
+
+  # ------------------------------------------------------------------
+  # হোম পেজের ভিডিও (_data/home.yml)। লিংক বসালে হোমে ভিডিও দেখায়, ফাঁকা রাখলে "শিগগিরই আসছে" দেখায়।
+  # ------------------------------------------------------------------
+  - name: home
+    label: হোম পেজের ভিডিও
+    type: file
+    path: _data/home.yml
+    format: yaml
+    fields:
+      - name: video
+        label: YouTube ভিডিওর লিংক
+        type: string
+        description: "YouTube থেকে ভিডিওর লিংক কপি করে বসান (youtu.be/... বা youtube.com/watch?v=... দুটোই চলে)। ফাঁকা রাখলে হোমে 'ভিডিও শিগগিরই আসছে' দেখাবে।"
+        options:
+          maxlength: 200
