@@ -1,6 +1,6 @@
 title: tropelon
-description: "ডকুমেন্ট ও PDF, বাংলা টাইপিং, স্প্রেডশিট, প্রশ্নপত্র, ভিডিও স্ক্রিপ্ট, ডিজাইন ও ভিডিও এডিটিংয়ের কাজ অনলাইনে করিয়ে নিন। অনুরোধ পাঠিয়ে দাম ও অগ্রগতি জানুন।"
-tagline: "ডকুমেন্ট ও ডিজিটাল সার্ভিস"
+description: "tropelon একটাই নাম, চার বিভাগ: ডকুমেন্ট ও ডিজিটাল সার্ভিস, প্রতিদিনের লেখা, পড়াশোনার সহায়তা আর অ্যাপ।"
+tagline: "সার্ভিস, লেখা, শিক্ষা ও অ্যাপ"
 lang: bn
 twitter:
   username: tropelonBD
@@ -28,3 +28,35 @@ defaults:
 exclude:
   - README.md
   - LICENSE
+
+# tropelon-এর চার বিভাগ। হোম, পরিচিতি, লিংক পেজ আর ফুটার এখান থেকেই পড়ে।
+# key বদলাবেন না (বিভাগের রং এটা দিয়ে ঠিক হয়)।
+family:
+  - key: studio
+    name_bn: স্টুডিও
+    name_en: Studio
+    what_bn: ডকুমেন্ট ও ডিজিটাল কাজ
+    what_en: Documents and digital work
+    url: /studio/
+    address: tropelon.2bd.net/studio
+  - key: blog
+    name_bn: ব্লগ
+    name_en: Blog
+    what_bn: প্রতিদিনের লেখা
+    what_en: Daily writing
+    url: https://tropelon.blogspot.com
+    address: tropelon.blogspot.com
+  - key: edu
+    name_bn: শিক্ষা
+    name_en: Learning
+    what_bn: পড়াশোনার সহায়তা
+    what_en: Study help
+    url: https://tropelon-bd.blogspot.com
+    address: tropelon-bd.blogspot.com
+  - key: apps
+    name_bn: অ্যাপ
+    name_en: Apps
+    what_bn: অ্যাপ আর অনলাইন টুল
+    what_en: Apps and online tools
+    url: https://tropelon-bd.web.app
+    address: tropelon-bd.web.app
