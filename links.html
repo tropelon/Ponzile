@@ -1,0 +1,29 @@
+---
+layout: default
+theme: light
+title: সব লিংক
+description: "tropelon-এর সব বিভাগ আর অ্যাকাউন্টের লিংক এক পাতায়।"
+permalink: /links/
+chat: false
+---
+<style>
+  .lk{max-width:460px;margin-inline:auto;display:grid;gap:10px;text-align:center}
+  .lk h1{font-size:2.4rem;font-weight:800;font-stretch:122%;margin-bottom:8px}
+  .lk a{display:block;padding:14px 16px;border-radius:var(--r);font-weight:700;line-height:1.4}
+  .lk a.d{background:var(--dept);color:#fff;font-size:1.15rem}
+  .lk a.d small{display:block;font-weight:500;font-size:.85rem}
+  .lk a.s{border:1.5px solid var(--line-strong)}
+  .lk a.s:hover{border-color:var(--primary);color:var(--primary)}
+  .lk h2{font-size:1rem;margin-top:18px}
+</style>
+
+<div class="lk">
+  <h1>tropelon</h1>
+  {% for f in site.family %}<a class="d" style="--dept:var(--{{ f.key }})" href="{{ f.url }}"><span class="bn">{{ f.name_bn }}</span><span class="en">{{ f.name_en }}</span><small><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></small></a>
+  {% endfor %}
+  <h2><span class="bn">আমাদের অ্যাকাউন্ট</span><span class="en">Our accounts</span></h2>
+  {% assign soc = site.data.links.social | default: site.data.site.social %}
+  {% for s in soc %}<a class="s" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
+  {% endfor %}
+  <a class="s" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
+</div>
