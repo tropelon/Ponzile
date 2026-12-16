@@ -1,0 +1,165 @@
+---
+layout: default
+theme: light
+dept: studio
+title: tropelon Studio
+description: "ডকুমেন্ট ও PDF, বাংলা টাইপিং, স্প্রেডশিট, প্রশ্নপত্র, ভিডিও স্ক্রিপ্ট, ডিজাইন ও ভিডিও এডিটিংয়ের কাজ অনলাইনে করিয়ে নিন। অনুরোধ পাঠিয়ে দাম ও অগ্রগতি জানুন।"
+permalink: /studio/
+---
+<style>
+  .st-hero{padding:20px 0 6px;max-width:44rem}
+  .st-hero h1{font-size:clamp(1.9rem,7.4vw,3.2rem);font-weight:800;line-height:1.22}
+  .st-hero .lead{margin-top:14px}
+  .st-checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+  .st-checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+  .st-checks svg{flex:none;width:22px;height:22px;margin-top:4px;fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .st-note{margin-top:8px;color:var(--muted)}
+  .st-note a{display:inline-block;padding:12px 0;color:var(--primary);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+  .st-svcs{list-style:none;padding:0;border-top:2px solid var(--ink)}
+  .st-svcs li{border-bottom:1px solid var(--line)}
+  .st-svcs a{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:16px 0}
+  .st-svcs b{font-size:1.2rem;font-weight:750;line-height:1.35}
+  .st-svcs span.d{grid-column:1;color:var(--muted);font-size:.95rem}
+  .st-svcs i{grid-column:2;grid-row:1 / span 2;font-style:normal;font-weight:800;font-size:1.6rem;color:var(--studio)}
+  .st-svcs a:hover b{color:var(--studio);text-decoration:underline;text-underline-offset:4px}
+
+  .hm-video{position:relative;aspect-ratio:16/9;max-width:800px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+  .hm-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hm-video-btn,.hm-video-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
+  .hm-video-btn{width:100%;border:0;background:var(--primary-tint);cursor:pointer;font:inherit;color:var(--text)}
+  .hm-video-btn:hover .hm-play{background:var(--primary-dark)}
+  .hm-play{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--primary)}
+  .hm-play svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+  .hm-video-empty .hm-play{background:#b4b8d6}
+  .hm-video-cap{font-weight:700;font-size:1.05rem}
+  .hm-video-sub{font-size:.9rem;color:var(--muted);max-width:34ch}
+
+  .st-trust{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .st-trust li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);font-weight:600;line-height:1.6}
+  .st-trust svg{flex:none;width:24px;height:24px;margin-top:3px;fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .st-trust a{color:var(--primary);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+  .st-cta{margin-top:56px;padding:34px 20px;border-radius:var(--r);background:var(--studio);color:#fff;text-align:center}
+  .st-cta h2{font-size:1.6rem;color:#fff}
+  .st-cta p{color:#dfe1f5;margin:10px auto 0;max-width:52ch}
+  .st-cta .actions{justify-content:center}
+  .st-cta .btn-primary{background:#fff;border-color:#fff;color:var(--primary-dark)}
+  .st-cta .btn-primary:hover{background:var(--primary-tint)}
+  .st-cta .btn{background:transparent;border-color:#fff;color:#fff}
+  .st-cta .btn:hover{background:rgba(255,255,255,.14)}
+</style>
+
+<section class="st-hero">
+  <h1><span class="bn">ডকুমেন্ট ও অন্যান্য ডিজিটাল কাজ, অনলাইনে করিয়ে নিন</span><span class="en">Get your documents and other digital work done online</span></h1>
+  <p class="lead">
+    <span class="bn">tropelon Studio-তে অনুরোধ পাঠান, দাম আর সময় জেনে নিন, আর কাজের অগ্রগতি নিজেই দেখুন।</span>
+    <span class="en">Send a request to tropelon Studio, get a price and timeline, and follow the progress yourself.</span>
+  </p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}"><span class="bn">কাজের অনুরোধ পাঠান</span><span class="en">Request a service</span></a>
+    <a class="btn" href="{{ '/services/' | relative_url }}"><span class="bn">সার্ভিস দেখুন</span><span class="en">See services</span></a>
+  </div>
+  <ul class="st-checks">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="bn">কাজ শুরুর আগে লিখিত দাম ও সময়</span><span class="en">Price and timeline in writing before work starts</span></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="bn">একটা কোড দিয়ে নিজেই অগ্রগতি দেখা</span><span class="en">Follow the progress yourself with one code</span></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="bn">কাজ অর্ধেক হলে একবার প্রিভিউ</span><span class="en">A one-time preview at the halfway mark</span></span></li>
+  </ul>
+  <p class="st-note">
+    <span class="bn">আগে অনুরোধ পাঠিয়েছেন? <a href="{{ '/track/' | relative_url }}">কাজের অগ্রগতি দেখুন</a></span>
+    <span class="en">Already sent a request? <a href="{{ '/track/' | relative_url }}">Track your progress</a></span>
+  </p>
+</section>
+
+<h2 class="section-title"><span class="bn">৩ ধাপে কাজ</span><span class="en">Work in 3 steps</span></h2>
+<ol class="how3">
+  <li><b><span class="bn">অনুরোধ পাঠান</span><span class="en">Send a request</span></b><span class="t"><span class="bn">কী লাগবে লিখুন। একটা কোড পাবেন।</span><span class="en">Write what you need. You get a code.</span></span></li>
+  <li><b><span class="bn">দাম জেনে রাজি হন</span><span class="en">Agree on the price</span></b><span class="t"><span class="bn">লিখিত দাম ও সময় জানাব। আপনি রাজি হলে কাজ শুরু।</span><span class="en">We send the price and time in writing. Work starts when you agree.</span></span></li>
+  <li><b><span class="bn">দেখুন, তারপর ফাইল নিন</span><span class="en">Follow, then get your files</span></b><span class="t"><span class="bn">কোড দিয়ে নিজেই অগ্রগতি দেখুন। বিকাশে পেমেন্টের পর ফাইল ইমেইলে।</span><span class="en">Follow progress with your code. After the bKash payment, files come by email.</span></span></li>
+</ol>
+<details class="more">
+  <summary><span class="bn">বিস্তারিত নিয়ম: প্রিভিউ, পেমেন্ট, বাতিল</span><span class="en">Details: preview, payment, cancellation</span></summary>
+  <div class="more-body">
+    <ul>
+      <li><span class="bn">দাম, সময় আর কাজের পরিধি ইমেইলে লিখিতভাবে জানাই। আপনি অগ্রগতি পেজে বোতাম চেপে রাজি হলে তবেই কাজ শুরু। <a href="{{ '/pricing/' | relative_url }}">দামের তালিকা</a></span><span class="en">We confirm the price, timeline and scope by email. Work starts only after you agree on your progress page. <a href="{{ '/pricing/' | relative_url }}">Price list</a></span></li>
+      <li><span class="bn">কাজ প্রায় অর্ধেক হলে একবার প্রিভিউ দেখা যায়। তারপর আমরা সংশোধন করি।</span><span class="en">At about halfway you can view a one-time preview. Then we make the revisions.</span></li>
+      <li><span class="bn">পেমেন্ট শুধু বিকাশে, আলাদা পেমেন্ট পেজে। টাকা পাঠিয়ে Transaction ID জমা দিন। কুপন থাকলে ওখানেই বসান।</span><span class="en">Payment is by bKash only, on a separate payment page. Send the money, then submit the Transaction ID. Apply a coupon there if you have one.</span></li>
+      <li><span class="bn">পেমেন্ট নিশ্চিত হলে চূড়ান্ত ফাইল ইমেইলে যায়।</span><span class="en">Once payment is confirmed, the final files are emailed.</span></li>
+      <li><span class="bn">কাজ অর্ধেক হওয়ার পর অর্ডার বাতিল করা যায় না। <a href="{{ '/privacy/#cancel' | relative_url }}">নিয়মটা পড়ুন</a></span><span class="en">After the halfway point an order cannot be cancelled. <a href="{{ '/privacy/#cancel' | relative_url }}">Read the rule</a></span></li>
+    </ul>
+  </div>
+</details>
+
+<h2 class="section-title"><span class="bn">সার্ভিস</span><span class="en">Services</span></h2>
+<ul class="st-svcs">
+  <li><a href="{{ '/services/#documents' | relative_url }}"><b><span class="bn">ডকুমেন্ট ও PDF</span><span class="en">Documents &amp; PDF</span></b><span class="d"><span class="bn">গোছানো ডকুমেন্ট, ফরম্যাটিং আর PDF তৈরি।</span><span class="en">Tidy documents, formatting and PDF creation.</span></span><i aria-hidden="true">›</i></a></li>
+  <li><a href="{{ '/services/#spreadsheet' | relative_url }}"><b><span class="bn">স্প্রেডশিট</span><span class="en">Spreadsheets</span></b><span class="d"><span class="bn">হিসাব, তালিকা আর ফর্মুলাসহ শিট।</span><span class="en">Sheets with calculations, lists and formulas.</span></span><i aria-hidden="true">›</i></a></li>
+  <li><a href="{{ '/services/#script' | relative_url }}"><b><span class="bn">ভিডিও স্ক্রিপ্ট লেখা</span><span class="en">Video script writing</span></b><span class="d"><span class="bn">বাংলা ও ইংরেজিতে ভিডিওর পূর্ণাঙ্গ স্ক্রিপ্ট।</span><span class="en">Full video scripts in Bangla and English.</span></span><i aria-hidden="true">›</i></a></li>
+  <li><a href="{{ '/services/#design' | relative_url }}"><b><span class="bn">গ্রাফিক্স ডিজাইন</span><span class="en">Graphic design</span></b><span class="d"><span class="bn">পোস্টার, থাম্বনেইল আর সোশ্যাল মিডিয়ার ছবি।</span><span class="en">Posters, thumbnails and social media images.</span></span><i aria-hidden="true">›</i></a></li>
+  <li><a href="{{ '/services/#video' | relative_url }}"><b><span class="bn">ভিডিও এডিটিং</span><span class="en">Video editing</span></b><span class="d"><span class="bn">কাট, সাবটাইটেল, মিউজিক আর গোছানো ফিনিশিং।</span><span class="en">Cuts, subtitles, music and a clean finish.</span></span><i aria-hidden="true">›</i></a></li>
+  <li><a href="{{ '/services/#website' | relative_url }}"><b><span class="bn">ছোট ওয়েবসাইট</span><span class="en">Small websites</span></b><span class="d"><span class="bn">ফোনে সুন্দরভাবে চলা সাধারণ ওয়েবসাইট।</span><span class="en">Simple websites that look good on a phone.</span></span><i aria-hidden="true">›</i></a></li>
+</ul>
+
+{%- comment -%}
+  ভিডিও: _data/home.yml-এর video ঘরে YouTube লিংক দিলে এখানে ভিডিও দেখায়। ঘর ফাঁকা থাকলে নিচের ফাঁকা জায়গাটাই দেখায়।
+  ভিডিও ক্লিক করার আগে YouTube থেকে কিছু লোড হয় না (গোপনীয়তার জন্য)।
+{%- endcomment -%}
+{% assign hv = site.data.home.video | default: '' | strip %}
+{% assign hvid = '' %}
+{% if hv != '' %}
+  {% if hv contains 'youtu.be/' %}{% assign hvid = hv | split: 'youtu.be/' | last | split: '?' | first %}
+  {% elsif hv contains '/shorts/' %}{% assign hvid = hv | split: '/shorts/' | last | split: '?' | first %}
+  {% elsif hv contains '/embed/' %}{% assign hvid = hv | split: '/embed/' | last | split: '?' | first %}
+  {% elsif hv contains 'v=' %}{% assign hvid = hv | split: 'v=' | last | split: '&' | first %}
+  {% endif %}
+{% endif %}
+<h2 class="section-title" id="video"><span class="bn">ভিডিওতে দেখুন</span><span class="en">Watch the video</span></h2>
+{% if hvid != '' %}
+<div class="hm-video" id="hmVideo">
+  <button type="button" class="hm-video-btn" id="hmVideoBtn" data-vid="{{ hvid | escape }}">
+    <span class="hm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+    <span class="hm-video-cap"><span class="bn">ভিডিওটি চালান</span><span class="en">Play the video</span></span>
+    <span class="hm-video-sub"><span class="bn">চালালে YouTube থেকে ভিডিও লোড হবে।</span><span class="en">The video loads from YouTube when you play it.</span></span>
+  </button>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('hmVideoBtn'); if (!b) return;
+  b.addEventListener('click', function () {
+    var id = b.getAttribute('data-vid');
+    if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = 'tropelon';
+    f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    var box = document.getElementById('hmVideo'); box.innerHTML = ''; box.appendChild(f);
+  });
+})();
+</script>
+{% else %}
+<div class="hm-video" id="hmVideo">
+  <div class="hm-video-empty">
+    <span class="hm-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+    <span class="hm-video-cap"><span class="bn">ভিডিও শিগগিরই আসছে</span><span class="en">Video coming soon</span></span>
+    <span class="hm-video-sub"><span class="bn">কীভাবে অর্ডার করবেন আর কী কী সুবিধা আছে, ভিডিওতে দেখানো হবে।</span><span class="en">It will show how to place an order and what you get.</span></span>
+  </div>
+</div>
+{% endif %}
+
+<h2 class="section-title"><span class="bn">আপনার তথ্য নিরাপদ</span><span class="en">Your information is safe</span></h2>
+<ul class="st-trust">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="bn">কোড আর ইমেইল দুটোই লাগে, তাই আপনার কাজ শুধু আপনি দেখেন।</span><span class="en">Code and email are both needed, so only you see your job.</span></span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="bn">পাসওয়ার্ড, PIN বা OTP কখনো চাই না।</span><span class="en">We never ask for passwords, PINs or OTPs.</span></span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="bn">কী তথ্য রাখি, সব লেখা আছে। <a href="{{ '/privacy/' | relative_url }}">গোপনীয়তা ও নিয়মাবলি</a></span><span class="en">What we keep is written down. <a href="{{ '/privacy/' | relative_url }}">Privacy &amp; rules</a></span></span></li>
+</ul>
+
+<section class="st-cta">
+  <h2><span class="bn">কাজটা কী, একবার জানান</span><span class="en">Describe your job</span></h2>
+  <p><span class="bn">যত পরিষ্কার লিখবেন, তত দ্রুত আমরা দাম আর সময় জানাতে পারব।</span><span class="en">The clearer you write, the faster we can give you a price and timeline.</span></p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}"><span class="bn">অনুরোধ পাঠান</span><span class="en">Send a request</span></a>
+    <a class="btn" href="{{ '/portfolio/' | relative_url }}"><span class="bn">পোর্টফোলিও দেখুন</span><span class="en">See portfolio</span></a>
+  </div>
+</section>
