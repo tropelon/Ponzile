@@ -1,103 +1,89 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171a3d">
-<title>tropelon Apps: অ্যাপ আর অনলাইন টুল</title>
-<meta name="description" content="tropelon-এর বানানো অ্যাপ আর অনলাইন টুল। কোনটা এখনই ব্যবহার করা যায় আর কোনটা তৈরি হচ্ছে, এখানে দেখুন।">
-<link rel="canonical" href="https://tropelon.web.app/">
+---
+layout: default
+theme: light
+---
+<style>
+  .hub{display:grid;gap:26px;padding:8px 0 0}
+  .hub h1{font-size:clamp(3rem,17.8vw,7rem);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.015em}
+  .hub-line{margin-top:10px;font-size:clamp(1.45rem,6vw,2.1rem);font-weight:700;line-height:1.3;text-wrap:balance}
+  .hub-sub{margin-top:10px;color:var(--muted);max-width:44ch}
+  @media (min-width:900px){.hub{grid-template-columns:.85fr 1.15fr;align-items:center;gap:48px;padding-top:36px}}
 
-<meta name="google-site-verification" content="2shAIBH2nwaUIUOLPymBhscGv1Mua9NgUahREfdrIGw">
-<meta name="msvalidate.01" content="13CF26BD0FBC7B697E59462BA69E0E5C">
+  .four{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .q{display:flex;flex-direction:column;min-height:172px;padding:18px 16px;background:var(--dept);color:#fff}
+  .q b{font-size:1.6rem;font-weight:800;font-stretch:112%;line-height:1.2}
+  .q span.what{margin-top:4px;font-size:.92rem;line-height:1.45;max-width:17ch}
+  .q:nth-child(1){border-radius:28px 6px 6px 6px}
+  .q:nth-child(2){border-radius:6px 28px 6px 6px;align-items:flex-end;text-align:right}
+  .q:nth-child(3){border-radius:6px 6px 6px 28px;justify-content:flex-end}
+  .q:nth-child(4){border-radius:6px 6px 28px 6px;justify-content:flex-end;align-items:flex-end;text-align:right}
+  .q:hover{filter:brightness(1.12)}
+  .q:focus-visible{outline:4px solid var(--gold);outline-offset:-4px}
+  .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:108px;height:108px;display:grid;place-items:center;border-radius:50%;background:#fff;pointer-events:none}
+  .mk4{width:66px;height:auto}
+  .mk4 .w{transform-box:fill-box;transform-origin:center;transition:transform .18s}
+  .mk4 .w-studio{fill:var(--studio)}.mk4 .w-blog{fill:var(--blog)}.mk4 .w-edu{fill:var(--edu)}.mk4 .w-apps{fill:var(--apps)}
+  .mk4 .hubp{fill:var(--gold)}
+  .four:has(.q-studio:is(:hover,:focus-visible)) .w-studio,.four:has(.q-blog:is(:hover,:focus-visible)) .w-blog,.four:has(.q-edu:is(:hover,:focus-visible)) .w-edu,.four:has(.q-apps:is(:hover,:focus-visible)) .w-apps{transform:scale(1.18)}
+  @media (min-width:600px){.q{min-height:220px;padding:26px 28px}.q b{font-size:2.1rem}.q span.what{font-size:1.05rem}.core{width:156px;height:156px}.mk4{width:96px}}
 
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "tropelon",
-  "alternateName": "tropelon BD",
-  "url": "https://tropelon.2bd.net/",
-  "logo": "https://tropelon.2bd.net/assets/icon-192.png",
-  "sameAs": [
-    "https://www.facebook.com/tropelonBD",
-    "https://t.me/tropelonBD",
-    "https://www.youtube.com/c/tropelonBD",
-    "https://www.instagram.com/tropelonBD",
-    "https://twitter.com/tropelonBD",
-    "https://www.reddit.com/user/tropelonBD/",
-    "https://github.com/tropelon",
-    "https://space.bilibili.com/tropelon"
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  .where{list-style:none;padding:0;border-top:2px solid var(--ink)}
+  .where li{border-bottom:1px solid var(--line)}
+  .where a{display:grid;grid-template-columns:6px 1fr;column-gap:16px;padding:16px 0}
+  .where i{grid-row:1 / span 2;border-radius:3px;background:var(--dept)}
+  .where b{font-size:1.2rem;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+  .where span.d{color:var(--muted);font-size:.95rem}
+  .where a:hover b{color:var(--dept);text-decoration:underline;text-underline-offset:4px}
 
-<header class="top">
-  <a class="brand" href="./">
-    <span class="badge"><img src="logo.svg" alt="" width="26" height="31"></span>
-    <span class="name">tropelon</span>
-    <span class="dept">Apps</span>
-  </a>
-  <a class="home" href="https://tropelon.2bd.net">মূল সাইট</a>
-</header>
+  .news{list-style:none;padding:0}
+  .news li{border-bottom:1px solid var(--line)}
+  .news a{display:block;padding:14px 0;font-weight:700;font-size:1.1rem;line-height:1.5}
+  .news a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+  .news .meta{display:block;font-weight:400;font-size:.85rem}
+  .more-link{display:inline-block;margin-top:10px;padding:8px 0;font-weight:700;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+  .two{display:grid;gap:0 56px}
+  @media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+</style>
 
-<main>
-  <section class="intro">
-    <div class="wrap">
-      <h1>অ্যাপ আর অনলাইন টুল</h1>
-      <p>যেটা তৈরি, এখনই ব্যবহার করুন। বাকিগুলো কতদূর, নিচে লেখা আছে।</p>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2>এখনই ব্যবহার করা যায়</h2>
-    <p class="note">ব্রাউজারেই চলে, কিছু আপলোড হয় না।</p>
-    <ul class="list">
-      <li><a href="https://tropelon.2bd.net/tools/"><b>ইউনিকোড ↔ বিজয় কনভার্টার</b><span class="what">বাংলা লেখা এক ফরম্যাট থেকে আরেক ফরম্যাটে নিন।</span><span class="go">খুলুন</span></a></li>
-      <li><a href="https://tropelon.2bd.net/tools/"><b>ছবি কনভার্টার</b><span class="what">ছবির ফরম্যাট বদলান।</span><span class="go">খুলুন</span></a></li>
-      <li><a href="https://tropelon.2bd.net/tools/"><b>ইউনিট কনভার্টার</b><span class="what">মাপের একক বদলান।</span><span class="go">খুলুন</span></a></li>
-    </ul>
-  </section>
-
-  <section class="wrap">
-    <h2>তৈরি হচ্ছে</h2>
-    <p class="note">ডাউনলোড চালু হলে এই পাতাতেই পাবেন।</p>
-    <!-- নতুন অ্যাপ যোগ করতে একটা <li> কপি করুন। ডাউনলোড চালু হলে <span class="state">-এর জায়গায়
-         <a class="get" href="ফাইলের লিংক">ডাউনলোড</a> বসান। -->
-    <ul class="list soon">
-      <li><div><b>tropelon Messenger</b><span class="what">অ্যান্ড্রয়েডে বার্তা আদান-প্রদানের অ্যাপ।</span><span class="state">পরীক্ষা চলছে</span></div></li>
-      <li><div><b>tropelon Flash</b><span class="what">কম ক্ষমতার ফোনে ছবি বানানোর টুল।</span><span class="state">তৈরি হচ্ছে</span></div></li>
-      <li><div><b>tropelon App</b><span class="what">আমাদের ভিডিও, লেখা আর পোস্ট এক অ্যাপে।</span><span class="state">পরিকল্পনায়</span></div></li>
-      <li><div><b>Offline Money Manager</b><span class="what">ইন্টারনেট ছাড়া আয়-ব্যয়ের হিসাব।</span><span class="state">পরিকল্পনায়</span></div></li>
-    </ul>
-  </section>
-
-  <section class="wrap ask">
-    <h2>অ্যাপ নিয়ে কিছু বলতে চান?</h2>
-    <p>ভুল পেলে বা কোনো অ্যাপ দরকার হলে লিখুন: <a href="mailto:contact@tropelon.2bd.net">contact@tropelon.2bd.net</a></p>
-    <p>খবর পেতে <a href="https://tropelon.2bd.net/links/">আমাদের অ্যাকাউন্টগুলো</a> দেখুন।</p>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <h2>tropelon-এর ঠিকানা</h2>
-    <ul class="family">
-      <li style="--c:#2b3180"><a href="https://tropelon.2bd.net/studio/"><i></i><b>স্টুডিও</b><small>tropelon.2bd.net/studio</small></a></li>
-      <li style="--c:#a93522"><a href="https://tropelon.blogspot.com"><i></i><b>ব্লগ</b><small>tropelon.blogspot.com</small></a></li>
-      <li style="--c:#0f6b4f"><a href="https://tropelon-bd.blogspot.com"><i></i><b>শিক্ষা</b><small>tropelon-bd.blogspot.com</small></a></li>
-      <li style="--c:#6b2d86"><a href="https://tropelon.web.app"><i></i><b>অ্যাপ</b><small>tropelon.web.app</small></a></li>
-    </ul>
-    <p class="copy">© ২০২৬ tropelon</p>
+<section class="hub">
+  <div>
+    <h1>tropelon</h1>
+    <p class="hub-line"><span class="bn">এক নাম, চারটা বিভাগ</span><span class="en">One name, four departments</span></p>
+    <p class="hub-sub"><span class="bn">কাজ করিয়ে নিতে, পড়তে, শিখতে বা অ্যাপ নিতে, নিচের যে বিভাগটা দরকার সেটায় যান।</span><span class="en">To get work done, to read, to learn or to get an app, go to the department you need.</span></p>
   </div>
-</footer>
+  <nav class="four" aria-label="বিভাগ / Departments">
+    {% for f in site.family %}<a class="q q-{{ f.key }}" style="--dept:var(--{{ f.key }})" href="{{ f.url }}"><b><span class="bn">{{ f.name_bn }}</span><span class="en">{{ f.name_en }}</span></b><span class="what"><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></span></a>
+    {% endfor %}
+    <span class="core"><svg class="mk4" viewBox="150 100 724 850" aria-hidden="true" focusable="false">
+      <path class="w w-studio" d="M178 208 L503 517 Q380 485 255 482 Q178 470 178 400 Z"/>
+      <path class="w w-blog" d="M846 208 L521 517 Q644 485 769 482 Q846 470 846 400 Z"/>
+      <path class="w w-edu" d="M180 888 L503 527 Q370 555 262 585 Q180 610 180 690 Z"/>
+      <path class="w w-apps" d="M844 888 L521 527 Q654 555 762 585 Q844 610 844 690 Z"/>
+      <path class="hubp" d="M515 122 L620 235 Q640 260 625 295 L512 512 L405 295 Q392 260 408 235 Z"/>
+      <path class="hubp" d="M514 618 C480 690 413 760 413 835 C413 890 458 926 514 926 C570 926 614 890 614 835 C614 760 548 690 514 618 Z"/>
+    </svg></span>
+  </nav>
+</section>
 
-</body>
-</html>
+<div class="two">
+  <section>
+    <h2 class="section-title"><span class="bn">আমাদের সব ঠিকানা</span><span class="en">All our addresses</span></h2>
+    <ul class="where">
+      {% for f in site.family %}<li style="--dept:var(--{{ f.key }})"><a href="{{ f.url }}"><i aria-hidden="true"></i><b>{{ f.address }}</b><span class="d"><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></span></a></li>
+      {% endfor %}
+      {% assign soc = site.data.links.social | default: site.data.site.social %}
+      {% for s in soc %}{% if s.key == 'youtube' %}<li style="--dept:var(--gold)"><a href="{{ s.url }}" target="_blank" rel="noopener"><i aria-hidden="true"></i><b>YouTube</b><span class="d"><span class="bn">তথ্যচিত্র ও ভিডিও</span><span class="en">Documentaries and video</span></span></a></li>{% endif %}{% endfor %}
+    </ul>
+  </section>
+
+  {% if site.posts.size > 0 %}
+  <section>
+    <h2 class="section-title"><span class="bn">সাম্প্রতিক লেখা</span><span class="en">Latest articles</span></h2>
+    <ul class="news">
+      {% for post in site.posts limit: 4 %}<li><a href="{{ post.url | relative_url }}"><span class="bn">{{ post.title }}</span><span class="en">{{ post.title_en | default: post.title }}</span><span class="meta">{{ post.date | date: "%d-%m-%Y" }}</span></a></li>
+      {% endfor %}
+    </ul>
+    <a class="more-link" href="{{ '/explore/' | relative_url }}"><span class="bn">সব লেখা দেখুন</span><span class="en">All articles</span></a>
+  </section>
+  {% endif %}
+      </div>
