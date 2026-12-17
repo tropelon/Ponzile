@@ -1,0 +1,56 @@
+name: IndexNow ping
+
+# main-এ কিছু আপলোড হলে সাইটের সব পাতার ঠিকানা সার্চ ইঞ্জিনকে জানায়।
+# পরপর কয়েকটা ফাইল আপলোড করলে আগেরগুলো বাতিল হয়, শেষ আপলোডের পরে একবারই জানায়।
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish
+        run: sleep 180
+
+      - name: Send page addresses to IndexNow
+        run: |
+          node --input-type=module - <<'EOF'
+          const host = 'tropelon.2bd.net';
+          const key = 'c664cd617eb24eae84bd199c1b65552c';
+          const sitemapUrl = process.env.SITEMAP_URL || 'https://' + host + '/sitemap.xml';
+          const endpoint = process.env.INDEXNOW_URL || 'https://api.indexnow.org/indexnow';
+          let xml = null;
+          for (let i = 1; i <= 3 && !xml; i++) {
+            try {
+              const r = await fetch(sitemapUrl);
+              if (r.ok) xml = await r.text();
+              else console.log('sitemap attempt ' + i + ': HTTP ' + r.status);
+            } catch (e) {
+              console.log('sitemap attempt ' + i + ': ' + e.message);
+            }
+            if (!xml && i < 3) await new Promise(r => setTimeout(r, 15000));
+          }
+          if (!xml) { console.error('Could not read sitemap.xml'); process.exit(1); }
+          const urls = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
+            .map(m => m[1].replace(/&amp;/g, '&'))
+            .filter(u => u.startsWith('https://' + host + '/'));
+          console.log('pages found in sitemap: ' + urls.length);
+          if (!urls.length) { console.error('No pages found'); process.exit(1); }
+          const body = { host: host, key: key, keyLocation: 'https://' + host + '/' + key + '.txt', urlList: urls.slice(0, 10000) };
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify(body)
+          });
+          console.log('IndexNow answered HTTP ' + res.status);
+          if (res.status === 200 || res.status === 202) process.exit(0);
+          if (res.status === 429) { console.log('Too many requests, will try on the next upload'); process.exit(0); }
+          process.exit(1);
+          EOF
