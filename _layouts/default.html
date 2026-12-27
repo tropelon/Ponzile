@@ -34,6 +34,7 @@
   {% if th != 'light' %}<style>.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px}.foot-links a{text-decoration:underline;text-underline-offset:3px}.wa-chip{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}</style>{% endif %}
   <script>try{var l=localStorage.getItem('tp-lang');if(l==='bn'||l==='en')document.documentElement.lang=l}catch(e){}</script>
   {% if th == 'light' %}<script>try{var f=localStorage.getItem('tp-fs');if(f==='1'||f==='2')document.documentElement.setAttribute('data-fs',f)}catch(e){}</script>{% endif %}
+  <style>.socials{align-items:center}.socials a.soc-ic{width:48px;height:48px;padding:2px;justify-content:center}.soc-ic img{display:block;width:40px;height:40px;object-fit:contain}.wa-chip{gap:8px}</style>
 </head>
 <body>
   {%- comment -%} কোন বিভাগের পেজ: ফ্রন্ট ম্যাটারে dept থাকলে সেটা, নইলে স্টুডিওর পুরনো পেজগুলো নিজে থেকে "studio" {%- endcomment -%}
@@ -72,8 +73,9 @@
       <section>
         <h2><span class="bn">যোগাযোগ</span><span class="en">Get in touch</span></h2>
         <div class="socials">
-          {% for s in soc %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
-          {% if wa != "" %}<span class="wa-chip">WhatsApp @{{ wa | escape }}</span>{% endif %}
+          {% assign icon_keys = "youtube,facebook,instagram,telegram,tiktok,x,whatsapp" | split: "," %}
+          {% for s in soc %}{% if icon_keys contains s.key %}<a class="soc-ic" href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }}" title="{{ s.name }}"><img src="{{ '/assets/icon-' | append: s.key | append: '.png' | relative_url }}" alt="" width="44" height="44" loading="lazy"></a>{% else %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endif %}{% endfor %}
+          {% if wa != "" %}<span class="wa-chip"><img src="{{ '/assets/icon-whatsapp.png' | relative_url }}" alt="WhatsApp" width="28" height="28" loading="lazy">@{{ wa | escape }}</span>{% endif %}
         </div>
         <a class="foot-mail" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
         <p class="foot-links">
