@@ -1,92 +1,163 @@
 ---
 layout: default
 theme: light
+title: ডকুমেন্ট, ডিজাইন, ভিডিও ও ওয়েবসাইট সার্ভিস
+description: "বাংলা টাইপিং, Word ও PDF ফরম্যাটিং, স্প্রেডশিট, ভিডিও স্ক্রিপ্ট, গ্রাফিক ডিজাইন, ভিডিও এডিটিং ও ছোট ওয়েবসাইট তৈরি করে tropelon। আগে দাম জানুন, তারপর কাজ।"
 ---
 <style>
-  .hub{display:grid;gap:26px;padding:8px 0 0}
-  .hub h1{font-size:clamp(3rem,17.8vw,7rem);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.015em}
-  .hub-line{margin-top:10px;font-size:clamp(1.45rem,6vw,2.1rem);font-weight:700;line-height:1.3;text-wrap:balance}
-  .hub-sub{margin-top:10px;color:var(--muted);max-width:44ch}
-  .hub>*{min-width:0}
-  .hub>div:first-child{container-type:inline-size}
-  .hub h1{font-size:clamp(3rem,20cqw,7rem)}
-  @media (min-width:900px){.hub{grid-template-columns:.85fr 1.15fr;align-items:center;gap:48px;padding-top:36px}}
-
-  .four{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .q{display:flex;flex-direction:column;min-height:172px;padding:18px 16px;background:var(--dept);color:#fff}
-  .q b{font-size:1.6rem;font-weight:800;font-stretch:112%;line-height:1.2}
-  .q span.what{margin-top:4px;font-size:.92rem;line-height:1.45;max-width:17ch}
-  .q:nth-child(1){border-radius:28px 6px 6px 6px}
-  .q:nth-child(2){border-radius:6px 28px 6px 6px;align-items:flex-end;text-align:right}
-  .q:nth-child(3){border-radius:6px 6px 6px 28px;justify-content:flex-end}
-  .q:nth-child(4){border-radius:6px 6px 28px 6px;justify-content:flex-end;align-items:flex-end;text-align:right}
-  .q:hover{filter:brightness(1.12)}
-  .q:focus-visible{outline:4px solid var(--gold);outline-offset:-4px}
-  .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:108px;height:108px;display:grid;place-items:center;border-radius:50%;background:#fff;pointer-events:none}
-  .mk4{width:66px;height:auto}
-  .mk4 .w{transform-box:fill-box;transform-origin:center;transition:transform .18s}
-  .mk4 .w-studio{fill:var(--studio)}.mk4 .w-blog{fill:var(--blog)}.mk4 .w-edu{fill:var(--edu)}.mk4 .w-apps{fill:var(--apps)}
-  .mk4 .hubp{fill:var(--gold)}
-  .four:has(.q-studio:is(:hover,:focus-visible)) .w-studio,.four:has(.q-blog:is(:hover,:focus-visible)) .w-blog,.four:has(.q-edu:is(:hover,:focus-visible)) .w-edu,.four:has(.q-apps:is(:hover,:focus-visible)) .w-apps{transform:scale(1.18)}
-  @media (min-width:600px){.q{min-height:220px;padding:26px 28px}.q b{font-size:2.1rem}.q span.what{font-size:1.05rem}.core{width:156px;height:156px}.mk4{width:96px}}
-
-  .where{list-style:none;padding:0;border-top:2px solid var(--ink)}
-  .where li{border-bottom:1px solid var(--line)}
-  .where a{display:grid;grid-template-columns:6px 1fr;column-gap:16px;padding:16px 0}
-  .where i{grid-row:1 / span 2;border-radius:3px;background:var(--dept)}
-  .where b{font-size:1.2rem;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
-  .where span.d{color:var(--muted);font-size:.95rem}
-  .where a:hover b{color:var(--dept);text-decoration:underline;text-underline-offset:4px}
-
-  .news{list-style:none;padding:0}
-  .news li{border-bottom:1px solid var(--line)}
-  .news a{display:block;padding:14px 0;font-weight:700;font-size:1.1rem;line-height:1.5}
-  .news a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
-  .news .meta{display:block;font-weight:400;font-size:.85rem}
-  .more-link{display:inline-block;margin-top:10px;padding:8px 0;font-weight:700;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
-  .two{display:grid;gap:0 56px}
-  @media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+  .h{display:grid;gap:64px}
+  .h>*{min-width:0}
+  .h-hero{position:relative;overflow:hidden;border-radius:28px;padding:44px 24px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#6b2d86 0%,transparent 55%),radial-gradient(100% 90% at 0% 100%,#0f6b4f 0%,transparent 50%),#14173a}
+  .h-hero h1{color:#fff;font-size:clamp(2rem,8.5vw,3.8rem);font-weight:800;line-height:1.2}
+  .h-hero h1 em{font-style:normal;color:var(--gold)}
+  .h-hero p{margin-top:16px;max-width:52ch;color:#dfe0f5;font-size:1.08rem}
+  .h-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .h-b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:999px;font-weight:750;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+  .h-b.gold{background:var(--gold);border-color:var(--gold);color:#14173a}
+  .h-head h2{font-size:clamp(1.6rem,6vw,2.2rem);font-weight:800}
+  .h-head p{color:var(--muted);margin-top:6px;max-width:58ch}
+  .h-grid{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  .h-card{display:block;padding:24px;border-radius:22px;background:var(--soft);border:1px solid transparent;transition:transform .2s,border-color .2s,background .2s}
+  .h-card:hover{transform:translateY(-4px);background:#fff;border-color:var(--line-strong)}
+  .h-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#fff;font-size:1.6rem;box-shadow:0 4px 14px rgba(20,23,58,.08)}
+  .h-card h3{margin-top:16px;font-size:1.25rem}
+  .h-card p{margin-top:6px;color:var(--muted);font-size:.98rem}
+  .h-fam{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .h-fam a{display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;padding:18px;border-radius:22px;background:var(--dept);color:#fff}
+  .h-fam b{font-size:1.4rem}
+  .h-fam span{font-size:.9rem;line-height:1.5}
+  .h-list{display:grid;gap:12px;margin-top:22px;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  .h-list a{display:block;height:100%;padding:20px;border-radius:18px;border:1px solid var(--line)}
+  .h-list a:hover{border-color:var(--primary)}
+  .h-list b{display:block;font-size:1.12rem;line-height:1.5}
+  .h-end{text-align:center;padding:40px 22px;border-radius:28px;background:var(--primary-tint)}
+  .h-end .h-cta{justify-content:center}
+  .h-end .h-b{border-color:var(--primary);color:var(--primary-dark)}
+  .h-end .h-b.gold{border-color:var(--gold)}
 </style>
 
-<section class="hub">
-  <div>
-    <h1>tropelon</h1>
-    <p class="hub-line"><span class="bn">এক নাম, চারটা বিভাগ</span><span class="en">One name, four departments</span></p>
-    <p class="hub-sub"><span class="bn">কাজ করিয়ে নিতে, পড়তে, শিখতে বা অ্যাপ নিতে, নিচের যে বিভাগটা দরকার সেটায় যান।</span><span class="en">To get work done, to read, to learn or to get an app, go to the department you need.</span></p>
-  </div>
-  <nav class="four" aria-label="বিভাগ / Departments">
-    {% for f in site.family %}<a class="q q-{{ f.key }}" style="--dept:var(--{{ f.key }})" href="{{ f.url }}"><b><span class="bn">{{ f.name_bn }}</span><span class="en">{{ f.name_en }}</span></b><span class="what"><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></span></a>
-    {% endfor %}
-    <span class="core"><svg class="mk4" viewBox="150 100 724 850" aria-hidden="true" focusable="false">
-      <path class="w w-studio" d="M178 208 L503 517 Q380 485 255 482 Q178 470 178 400 Z"/>
-      <path class="w w-blog" d="M846 208 L521 517 Q644 485 769 482 Q846 470 846 400 Z"/>
-      <path class="w w-edu" d="M180 888 L503 527 Q370 555 262 585 Q180 610 180 690 Z"/>
-      <path class="w w-apps" d="M844 888 L521 527 Q654 555 762 585 Q844 610 844 690 Z"/>
-      <path class="hubp" d="M515 122 L620 235 Q640 260 625 295 L512 512 L405 295 Q392 260 408 235 Z"/>
-      <path class="hubp" d="M514 618 C480 690 413 760 413 835 C413 890 458 926 514 926 C570 926 614 890 614 835 C614 760 548 690 514 618 Z"/>
-    </svg></span>
-  </nav>
-</section>
+<div class="h">
 
-<div class="two">
+  <section class="h-hero">
+    <h1>
+      <span class="bn">আপনার ডিজিটাল কাজ, <em>গুছিয়ে</em> করে দিই</span>
+      <span class="en">Your digital work, <em>done tidily</em></span>
+    </h1>
+    <p>
+      <span class="bn">tropelon একটা ছোট ডিজিটাল সার্ভিস স্টুডিও। প্রশ্নপত্র টাইপ করা, ফাইল সাজানো, হিসাবের শিট, ভিডিওর স্ক্রিপ্ট, থাম্বনেইল বা ছোট ওয়েবসাইট, যেটা দরকার লিখে পাঠান। আগে লিখিত দাম জানবেন, রাজি হলে তবেই কাজ শুরু।</span>
+      <span class="en">tropelon is a small digital service studio. Question paper typing, file formatting, record sheets, video scripts, thumbnails or a small website: tell us what you need. You get a written price first, and work starts only if you agree.</span>
+    </p>
+    <div class="h-cta">
+      <a class="h-b gold" href="{{ '/contact/' | relative_url }}"><span class="bn">কাজের অনুরোধ পাঠান</span><span class="en">Send a request</span></a>
+      <a class="h-b" href="{{ '/pricing/' | relative_url }}"><span class="bn">দাম দেখুন</span><span class="en">See prices</span></a>
+    </div>
+  </section>
+
   <section>
-    <h2 class="section-title"><span class="bn">আমাদের সব ঠিকানা</span><span class="en">All our addresses</span></h2>
-    <ul class="where">
-      {% for f in site.family %}<li style="--dept:var(--{{ f.key }})"><a href="{{ f.url }}"><i aria-hidden="true"></i><b>{{ f.address }}</b><span class="d"><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></span></a></li>
-      {% endfor %}
-      {% assign soc = site.data.links.social | default: site.data.site.social %}
-      {% for s in soc %}{% if s.key == 'youtube' %}<li style="--dept:var(--gold)"><a href="{{ s.url }}" target="_blank" rel="noopener"><i aria-hidden="true"></i><b>YouTube</b><span class="d"><span class="bn">তথ্যচিত্র ও ভিডিও</span><span class="en">Documentaries and video</span></span></a></li>{% endif %}{% endfor %}
-    </ul>
+    <div class="h-head">
+      <h2><span class="bn">আমরা যা করি</span><span class="en">What we do</span></h2>
+      <p><span class="bn">ছয় ধরনের কাজ। বিস্তারিত দেখতে যেকোনোটিতে চাপুন।</span><span class="en">Six kinds of work. Tap one for details.</span></p>
+    </div>
+    <div class="h-grid">
+      <a class="h-card" href="{{ '/services/#documents' | relative_url }}">
+        <span class="h-ico" aria-hidden="true">📄</span>
+        <h3><span class="bn">ডকুমেন্ট ও PDF</span><span class="en">Documents &amp; PDF</span></h3>
+        <p><span class="bn">বাংলা টাইপিং, Word ফাইলের পেজ সাজানো, PDF তৈরি ও রূপান্তর, ইউনিকোড ও বিজয় লেখা বদল। শিক্ষক ও কোচিং সেন্টারের প্রশ্নপত্র তৈরিতে কাজে লাগে।</span><span class="en">Bangla typing, Word page layout, PDF creation and conversion, Unicode and Bijoy conversion. Handy for question papers.</span></p>
+      </a>
+      <a class="h-card" href="{{ '/services/#spreadsheet' | relative_url }}">
+        <span class="h-ico" aria-hidden="true">📊</span>
+        <h3><span class="bn">স্প্রেডশিট</span><span class="en">Spreadsheets</span></h3>
+        <p><span class="bn">দোকান, সংসার বা ছোট প্রতিষ্ঠানের হিসাব রাখার শিট। ডেটা এন্ট্রি, ফর্মুলা আর স্বয়ংক্রিয় যোগফল, Excel বা Google Sheets-এ।</span><span class="en">Record sheets for a shop, home or small organisation: data entry, formulas and automatic totals in Excel or Google Sheets.</span></p>
+      </a>
+      <a class="h-card" href="{{ '/services/#script' | relative_url }}">
+        <span class="h-ico" aria-hidden="true">🎙️</span>
+        <h3><span class="bn">ভিডিও স্ক্রিপ্ট</span><span class="en">Video scripts</span></h3>
+        <p><span class="bn">ডকুমেন্টারি ও শিক্ষামূলক ভিডিওর পূর্ণ স্ক্রিপ্ট, ভয়েসওভারে পড়ার উপযোগী করে, বাংলা বা ইংরেজিতে।</span><span class="en">Full scripts for documentary and educational videos, written for voiceover, in Bangla or English.</span></p>
+      </a>
+      <a class="h-card" href="{{ '/services/#design' | relative_url }}">
+        <span class="h-ico" aria-hidden="true">🎨</span>
+        <h3><span class="bn">গ্রাফিক ডিজাইন</span><span class="en">Graphic design</span></h3>
+        <p><span class="bn">ইউটিউব থাম্বনেইল, সোশ্যাল মিডিয়া পোস্ট, ব্যানার, পোস্টার ও ফ্লায়ার। মোবাইল স্ক্রিনেও যেন লেখা পড়া যায়।</span><span class="en">YouTube thumbnails, social posts, banners, posters and flyers that stay readable on a phone.</span></p>
+      </a>
+      <a class="h-card" href="{{ '/services/#video' | relative_url }}">
+        <span class="h-ico" aria-hidden="true">🎬</span>
+        <h3><span class="bn">ভিডিও এডিটিং</span><span class="en">Video editing</span></h3>
+        <p><span class="bn">কাঁচা ফুটেজ কাটছাঁট, ক্লিপ সাজানো, সাবটাইটেল আর ব্যাকগ্রাউন্ড মিউজিক যোগ করে প্রকাশের উপযোগী ভিডিও।</span><span class="en">Cutting, arranging, subtitles and background music, ready to publish.</span></p>
+      </a>
+      <a class="h-card" href="{{ '/services/#website' | relative_url }}">
+        <span class="h-ico" aria-hidden="true">🌐</span>
+        <h3><span class="bn">ছোট ওয়েবসাইট</span><span class="en">Small websites</span></h3>
+        <p><span class="bn">পোর্টফোলিও বা ল্যান্ডিং পেজ, মোবাইলে সুন্দর দেখায় এমন। অনলাইনে চালু করে আপনার হাতে তুলে দিই।</span><span class="en">Mobile-friendly portfolio or landing pages, put online and handed over to you.</span></p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="h-head">
+      <h2><span class="bn">কাজ হয় তিন ধাপে</span><span class="en">Three steps</span></h2>
+    </div>
+    <ol class="how3" style="margin-top:22px">
+      <li><b><span class="bn">অনুরোধ পাঠান</span><span class="en">Send a request</span></b><span class="t"><span class="bn">কী লাগবে আর কবে লাগবে লিখুন। একটা ট্র্যাকিং কোড পাবেন।</span><span class="en">Say what you need and when. You get a tracking code.</span></span></li>
+      <li><b><span class="bn">দাম দেখে রাজি হন</span><span class="en">Agree on the price</span></b><span class="t"><span class="bn">ইমেইলে দাম ও সময় জানাই। আপনি সম্মতি দিলে কাজ শুরু।</span><span class="en">We email the price and time. Work starts when you accept.</span></span></li>
+      <li><b><span class="bn">পেমেন্ট ও ফাইল</span><span class="en">Pay and receive</span></b><span class="t"><span class="bn">বিকাশে পেমেন্ট নিশ্চিত হলে চূড়ান্ত ফাইল ইমেইলে পাবেন।</span><span class="en">Once the bKash payment is confirmed, final files arrive by email.</span></span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="h-head">
+      <h2><span class="bn">সচরাচর প্রশ্ন</span><span class="en">Common questions</span></h2>
+    </div>
+    <details class="more">
+      <summary><span class="bn">কাজের আগে কি টাকা দিতে হয়?</span><span class="en">Do I pay before the work?</span></summary>
+      <div class="more-body"><p><span class="bn">না, শুরুর আগে কিছু দিতে হয় না। তবে প্রিভিউ দেখার পর বা কাজ ৫০% হলে পেমেন্টের অনুস্মারক আসে, পেমেন্ট না হলে বাকি কাজ এগোয় না।</span><span class="en">No, nothing up front. After a preview, or at 50% progress, a payment reminder appears, and the rest of the work waits until you pay.</span></p></div>
+    </details>
+    <details class="more">
+      <summary><span class="bn">অর্ডার বাতিল করা যায়?</span><span class="en">Can I cancel?</span></summary>
+      <div class="more-body"><p><span class="bn">কাজ ৫০%-এর কম হলে বাতিলের অনুরোধ করা যায়। অর্ধেক হয়ে গেলে বা প্রিভিউ দেখানো হয়ে গেলে বাতিল করা যায় না, ঠিক করা ফি দিতে হয়। আমরা নিজেরা কাজ বন্ধ করলে ফি লাগে না। <a href="{{ '/privacy/#cancel' | relative_url }}">পুরো নিয়ম</a></span><span class="en">You can request cancellation below 50% progress. Once half done, or after the preview, you cannot cancel and the agreed fee is due. No fee applies if we stop the work. <a href="{{ '/privacy/#cancel' | relative_url }}">Full rules</a></span></p></div>
+    </details>
+    <details class="more">
+      <summary><span class="bn">ফাইল কীভাবে পাঠাব?</span><span class="en">How do I send files?</span></summary>
+      <div class="more-body"><p><span class="bn">Google Drive-এর মতো সেবায় ফাইল তুলে লিংকটা অনুরোধ ফর্মে দিন। পাসওয়ার্ড, ব্যাংকের তথ্য বা NID নম্বর লিখবেন না।</span><span class="en">Upload to a service like Google Drive and paste the link in the request form. Never include passwords, bank details or ID numbers.</span></p></div>
+    </details>
+    <details class="more">
+      <summary><span class="bn">বিনা খরচে কিছু আছে?</span><span class="en">Is anything free?</span></summary>
+      <div class="more-body"><p><span class="bn">হ্যাঁ। <a href="{{ '/tools/' | relative_url }}">ফ্রি টুলস</a> পাতায় ইউনিকোড ও বিজয় কনভার্টার, ছবি কনভার্টার আর ইউনিট কনভার্টার আছে।</span><span class="en">Yes. The <a href="{{ '/tools/' | relative_url }}">free tools</a> page has Unicode and Bijoy, image and unit converters.</span></p></div>
+    </details>
   </section>
 
   {% if site.posts.size > 0 %}
   <section>
-    <h2 class="section-title"><span class="bn">সাম্প্রতিক লেখা</span><span class="en">Latest articles</span></h2>
-    <ul class="news">
-      {% for post in site.posts limit: 4 %}<li><a href="{{ post.url | relative_url }}"><span class="bn">{{ post.title }}</span><span class="en">{{ post.title_en | default: post.title }}</span><span class="meta">{{ post.date | date: "%d-%m-%Y" }}</span></a></li>
+    <div class="h-head">
+      <h2><span class="bn">সাম্প্রতিক লেখা</span><span class="en">Latest articles</span></h2>
+      <p><a href="{{ '/explore/' | relative_url }}"><span class="bn">সব লেখা দেখুন →</span><span class="en">All articles →</span></a></p>
+    </div>
+    <ul class="h-list">
+      {% for post in site.posts limit: 4 %}
+      <li><a href="{{ post.url | relative_url }}"><b><span class="bn">{{ post.title }}</span><span class="en">{{ post.title_en | default: post.title }}</span></b><span class="meta">{{ post.date | date: "%d-%m-%Y" }}</span></a></li>
       {% endfor %}
     </ul>
-    <a class="more-link" href="{{ '/explore/' | relative_url }}"><span class="bn">সব লেখা দেখুন</span><span class="en">All articles</span></a>
   </section>
   {% endif %}
+
+  <section>
+    <div class="h-head">
+      <h2><span class="bn">tropelon-এর চার বিভাগ</span><span class="en">Four departments</span></h2>
+    </div>
+    <nav class="h-fam" aria-label="বিভাগ / Departments">
+      {% for f in site.family %}
+      <a style="--dept:var(--{{ f.key }})" href="{{ f.url }}"><b><span class="bn">{{ f.name_bn }}</span><span class="en">{{ f.name_en }}</span></b><span><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></span></a>
+      {% endfor %}
+    </nav>
+  </section>
+
+  <section class="h-end">
+    <div class="h-head">
+      <h2><span class="bn">একটা কাজ আটকে আছে?</span><span class="en">Stuck on a task?</span></h2>
+    </div>
+    <div class="h-cta">
+      <a class="h-b gold" href="{{ '/contact/' | relative_url }}"><span class="bn">এখনই লিখে পাঠান</span><span class="en">Tell us now</span></a>
+      <a class="h-b" href="{{ '/portfolio/' | relative_url }}"><span class="bn">কাজের নমুনা</span><span class="en">Sample work</span></a>
+    </div>
+  </section>
+
 </div>
