@@ -1,165 +1,47 @@
 ---
 layout: default
 theme: light
-title: ডকুমেন্ট, ডিজাইন, ভিডিও ও ওয়েবসাইট সার্ভিস
-description: "বাংলা টাইপিং, Word ও PDF ফরম্যাটিং, স্প্রেডশিট, ভিডিও স্ক্রিপ্ট, গ্রাফিক ডিজাইন, ভিডিও এডিটিং ও ছোট ওয়েবসাইট তৈরি করে tropelon। আগে দাম জানুন, তারপর কাজ।"
+title: tropelon
+description: "tropelon-এর চার বিভাগ: Studio, Blog Post, Blog Learning ও Apps।"
 ---
 <style>
-  .h{display:grid;gap:64px}
-  .h>*{min-width:0}
-  .h-hero{position:relative;overflow:hidden;border-radius:28px;padding:44px 24px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#6b2d86 0%,transparent 55%),radial-gradient(100% 90% at 0% 100%,#0f6b4f 0%,transparent 50%),#14173a}
-  .h-hero h1{color:#fff;font-size:clamp(2rem,8.5vw,3.8rem);font-weight:800;line-height:1.2}
-  .h-hero h1 em{font-style:normal;color:var(--gold)}
-  .h-hero p{margin-top:16px;max-width:52ch;color:#dfe0f5;font-size:1.08rem}
-  .h-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .h-b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:999px;font-weight:750;border:1.5px solid rgba(255,255,255,.45);color:#fff}
-  .h-b.gold{background:var(--gold);border-color:var(--gold);color:#14173a}
-  .h-head h2{font-size:clamp(1.6rem,6vw,2.2rem);font-weight:800}
-  .h-head p{color:var(--muted);margin-top:6px;max-width:58ch}
-  .h-grid{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-  .h-card{display:block;padding:24px;border-radius:22px;background:var(--soft);border:1px solid transparent;transition:transform .2s,border-color .2s,background .2s}
-  .h-card:hover{transform:translateY(-4px);background:#fff;border-color:var(--line-strong)}
-  .h-ph{display:grid;place-items:center;position:relative;aspect-ratio:16/9;margin-top:14px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2b3180,#6b2d86)}
-  .h-ph::before{content:attr(data-i);font-size:3rem}
-  .h-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .h-card h3{font-size:1.25rem}
-  .h-card p{margin-top:12px;color:var(--muted);font-size:.98rem}
-  .h-fam{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-  .h-fam a{display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;padding:18px;border-radius:22px;background:var(--dept);color:#fff}
-  .h-fam b{font-size:1.4rem}
-  .h-fam span{font-size:.9rem;line-height:1.5}
-  .h-list{display:grid;gap:12px;margin-top:22px;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-  .h-list a{display:block;height:100%;padding:20px;border-radius:18px;border:1px solid var(--line)}
-  .h-list a:hover{border-color:var(--primary)}
-  .h-list b{display:block;font-size:1.12rem;line-height:1.5}
-  .h-end{text-align:center;padding:40px 22px;border-radius:28px;background:var(--primary-tint)}
-  .h-end .h-cta{justify-content:center}
-  .h-end .h-b{border-color:var(--primary);color:var(--primary-dark)}
-  .h-end .h-b.gold{border-color:var(--gold)}
+  .tp-home{max-width:680px;margin:0 auto;text-align:center}
+  .tp-home h1{font-size:clamp(1.7rem,7vw,2.6rem);font-weight:800;line-height:1.3;margin:8px 0 16px}
+  .tp-home svg{display:block;width:100%;height:auto}
+  .tp-home a text{text-anchor:middle;fill:#160a5c}
+  .tp-o{animation:tp-o 12s ease-in-out infinite}.tp-u{animation:tp-u 12s ease-in-out infinite}
+  @keyframes tp-o{0%,66%{transform:rotate(0) scale(1)}74%{transform:rotate(130deg) scale(.66)}82%{transform:rotate(250deg) scale(.72)}92%,100%{transform:rotate(360deg) scale(1)}}
+  @keyframes tp-u{0%,66%{transform:rotate(0)}74%{transform:rotate(-105deg)}82%{transform:rotate(-275deg)}92%,100%{transform:rotate(-360deg)}}
+  /* মাউস বা ট্যাপ করার সময় কার্ড থেমে থাকবে */
+  .tp-home svg:hover .tp-o,.tp-home svg:hover .tp-u,.tp-home svg:focus-within .tp-o,.tp-home svg:focus-within .tp-u{animation-play-state:paused}
+  .tp-run{fill:none;stroke-width:12;stroke-linecap:round;stroke-dasharray:22 78;animation:tp-run 3s linear infinite}@keyframes tp-run{to{stroke-dashoffset:-100}}
+  .tp-c{transform-box:fill-box;transform-origin:center}
+  .tp-z{animation:tp-z 2s ease-in-out infinite}@keyframes tp-z{50%{transform:scale(1.14)}}
+  .tp-s{animation:tp-s 4s linear infinite}@keyframes tp-s{to{transform:rotate(360deg)}}
+  .tp-f{animation:tp-f 2.4s ease-in-out infinite}@keyframes tp-f{50%{transform:translateY(-22px)}}
+  .tp-k{transform-box:fill-box;transform-origin:left bottom;animation:tp-k 1.6s ease-in-out infinite}@keyframes tp-k{40%{transform:rotate(-16deg)}55%{transform:rotate(0)}}
+  .tp-p{animation:tp-p 2.4s ease-in-out infinite}@keyframes tp-p{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
+  .tp-w{stroke-dasharray:100;animation:tp-w 2.4s ease-in-out infinite}@keyframes tp-w{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+  .tp-wave{fill:none;stroke:#ffc21a;stroke-width:7;animation:tp-wv 2.4s ease-out infinite}@keyframes tp-wv{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.tp-home svg *{animation:none!important}.tp-wave{opacity:0}}
 </style>
 
-<div class="h">
-
-  <section class="h-hero">
-    <h1>
-      <span class="bn">আপনার ডিজিটাল কাজ, <em>গুছিয়ে</em> করে দিই</span>
-      <span class="en">Your digital work, <em>done tidily</em></span>
-    </h1>
-    <p>
-      <span class="bn">tropelon একটা ছোট ডিজিটাল সার্ভিস স্টুডিও। প্রশ্নপত্র টাইপ করা, ফাইল সাজানো, হিসাবের শিট, ভিডিওর স্ক্রিপ্ট, থাম্বনেইল বা ছোট ওয়েবসাইট, যেটা দরকার লিখে পাঠান। আগে লিখিত দাম জানবেন, রাজি হলে তবেই কাজ শুরু।</span>
-      <span class="en">tropelon is a small digital service studio. Question paper typing, file formatting, record sheets, video scripts, thumbnails or a small website: tell us what you need. You get a written price first, and work starts only if you agree.</span>
-    </p>
-    <div class="h-cta">
-      <a class="h-b gold" href="{{ '/contact/' | relative_url }}"><span class="bn">কাজের অনুরোধ পাঠান</span><span class="en">Send a request</span></a>
-      <a class="h-b" href="{{ '/pricing/' | relative_url }}"><span class="bn">দাম দেখুন</span><span class="en">See prices</span></a>
-    </div>
-  </section>
-
-  <section>
-    <div class="h-head">
-      <h2><span class="bn">আমরা যা করি</span><span class="en">What we do</span></h2>
-      <p><span class="bn">ছয় ধরনের কাজ। বিস্তারিত দেখতে যেকোনোটিতে চাপুন।</span><span class="en">Six kinds of work. Tap one for details.</span></p>
-    </div>
-    <div class="h-grid">
-      <a class="h-card" href="{{ '/services/#documents' | relative_url }}">
-        <h3><span class="bn">ডকুমেন্ট ও PDF</span><span class="en">Documents &amp; PDF</span></h3>
-        <div class="h-ph" data-i="📄"><img src="{{ '/assets/uploads/images/services/documents.jpg' | relative_url }}" alt="ডকুমেন্ট ও PDF" loading="lazy" width="1200" height="675" onerror="this.remove()"></div>
-        <p><span class="bn">বাংলা টাইপিং, Word ফাইলের পেজ সাজানো, PDF তৈরি ও রূপান্তর, ইউনিকোড ও বিজয় লেখা বদল। শিক্ষক ও কোচিং সেন্টারের প্রশ্নপত্র তৈরিতে কাজে লাগে।</span><span class="en">Bangla typing, Word page layout, PDF creation and conversion, Unicode and Bijoy conversion. Handy for question papers.</span></p>
-      </a>
-      <a class="h-card" href="{{ '/services/#spreadsheet' | relative_url }}">
-        <h3><span class="bn">স্প্রেডশিট</span><span class="en">Spreadsheets</span></h3>
-        <div class="h-ph" data-i="📊"><img src="{{ '/assets/uploads/images/services/spreadsheet.jpg' | relative_url }}" alt="স্প্রেডশিট" loading="lazy" width="1200" height="675" onerror="this.remove()"></div>
-        <p><span class="bn">দোকান, সংসার বা ছোট প্রতিষ্ঠানের হিসাব রাখার শিট। ডেটা এন্ট্রি, ফর্মুলা আর স্বয়ংক্রিয় যোগফল, Excel বা Google Sheets-এ।</span><span class="en">Record sheets for a shop, home or small organisation: data entry, formulas and automatic totals in Excel or Google Sheets.</span></p>
-      </a>
-      <a class="h-card" href="{{ '/services/#script' | relative_url }}">
-        <h3><span class="bn">ভিডিও স্ক্রিপ্ট</span><span class="en">Video scripts</span></h3>
-        <div class="h-ph" data-i="🎙️"><img src="{{ '/assets/uploads/images/services/script.jpg' | relative_url }}" alt="ভিডিও স্ক্রিপ্ট" loading="lazy" width="1200" height="675" onerror="this.remove()"></div>
-        <p><span class="bn">ডকুমেন্টারি ও শিক্ষামূলক ভিডিওর পূর্ণ স্ক্রিপ্ট, ভয়েসওভারে পড়ার উপযোগী করে, বাংলা বা ইংরেজিতে।</span><span class="en">Full scripts for documentary and educational videos, written for voiceover, in Bangla or English.</span></p>
-      </a>
-      <a class="h-card" href="{{ '/services/#design' | relative_url }}">
-        <h3><span class="bn">গ্রাফিক ডিজাইন</span><span class="en">Graphic design</span></h3>
-        <div class="h-ph" data-i="🎨"><img src="{{ '/assets/uploads/images/sample-thumbnail-social.jpg' | relative_url }}" alt="গ্রাফিক ডিজাইন" loading="lazy" width="1200" height="675" onerror="this.remove()"></div>
-        <p><span class="bn">ইউটিউব থাম্বনেইল, সোশ্যাল মিডিয়া পোস্ট, ব্যানার, পোস্টার ও ফ্লায়ার। মোবাইল স্ক্রিনেও যেন লেখা পড়া যায়।</span><span class="en">YouTube thumbnails, social posts, banners, posters and flyers that stay readable on a phone.</span></p>
-      </a>
-      <a class="h-card" href="{{ '/services/#video' | relative_url }}">
-        <h3><span class="bn">ভিডিও এডিটিং</span><span class="en">Video editing</span></h3>
-        <div class="h-ph" data-i="🎬"><img src="{{ '/assets/uploads/images/sample-video-editing.jpg' | relative_url }}" alt="ভিডিও এডিটিং" loading="lazy" width="1200" height="675" onerror="this.remove()"></div>
-        <p><span class="bn">কাঁচা ফুটেজ কাটছাঁট, ক্লিপ সাজানো, সাবটাইটেল আর ব্যাকগ্রাউন্ড মিউজিক যোগ করে প্রকাশের উপযোগী ভিডিও।</span><span class="en">Cutting, arranging, subtitles and background music, ready to publish.</span></p>
-      </a>
-      <a class="h-card" href="{{ '/services/#website' | relative_url }}">
-        <h3><span class="bn">ছোট ওয়েবসাইট</span><span class="en">Small websites</span></h3>
-        <div class="h-ph" data-i="🌐"><img src="{{ '/assets/uploads/images/sample-website-landing.jpg' | relative_url }}" alt="ছোট ওয়েবসাইট" loading="lazy" width="1200" height="675" onerror="this.remove()"></div>
-        <p><span class="bn">পোর্টফোলিও বা ল্যান্ডিং পেজ, মোবাইলে সুন্দর দেখায় এমন। অনলাইনে চালু করে আপনার হাতে তুলে দিই।</span><span class="en">Mobile-friendly portfolio or landing pages, put online and handed over to you.</span></p>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="h-head">
-      <h2><span class="bn">কাজ হয় তিন ধাপে</span><span class="en">Three steps</span></h2>
-    </div>
-    <ol class="how3" style="margin-top:22px">
-      <li><b><span class="bn">অনুরোধ পাঠান</span><span class="en">Send a request</span></b><span class="t"><span class="bn">কী লাগবে আর কবে লাগবে লিখুন। একটা ট্র্যাকিং কোড পাবেন।</span><span class="en">Say what you need and when. You get a tracking code.</span></span></li>
-      <li><b><span class="bn">দাম দেখে রাজি হন</span><span class="en">Agree on the price</span></b><span class="t"><span class="bn">ইমেইলে দাম ও সময় জানাই। আপনি সম্মতি দিলে কাজ শুরু।</span><span class="en">We email the price and time. Work starts when you accept.</span></span></li>
-      <li><b><span class="bn">পেমেন্ট ও ফাইল</span><span class="en">Pay and receive</span></b><span class="t"><span class="bn">বিকাশে পেমেন্ট নিশ্চিত হলে চূড়ান্ত ফাইল ইমেইলে পাবেন।</span><span class="en">Once the bKash payment is confirmed, final files arrive by email.</span></span></li>
-    </ol>
-  </section>
-
-  <section>
-    <div class="h-head">
-      <h2><span class="bn">সচরাচর প্রশ্ন</span><span class="en">Common questions</span></h2>
-    </div>
-    <details class="more">
-      <summary><span class="bn">কাজের আগে কি টাকা দিতে হয়?</span><span class="en">Do I pay before the work?</span></summary>
-      <div class="more-body"><p><span class="bn">না, শুরুর আগে কিছু দিতে হয় না। তবে প্রিভিউ দেখার পর বা কাজ ৫০% হলে পেমেন্টের অনুস্মারক আসে, পেমেন্ট না হলে বাকি কাজ এগোয় না।</span><span class="en">No, nothing up front. After a preview, or at 50% progress, a payment reminder appears, and the rest of the work waits until you pay.</span></p></div>
-    </details>
-    <details class="more">
-      <summary><span class="bn">অর্ডার বাতিল করা যায়?</span><span class="en">Can I cancel?</span></summary>
-      <div class="more-body"><p><span class="bn">কাজ ৫০%-এর কম হলে বাতিলের অনুরোধ করা যায়। অর্ধেক হয়ে গেলে বা প্রিভিউ দেখানো হয়ে গেলে বাতিল করা যায় না, ঠিক করা ফি দিতে হয়। আমরা নিজেরা কাজ বন্ধ করলে ফি লাগে না। <a href="{{ '/privacy/#cancel' | relative_url }}">পুরো নিয়ম</a></span><span class="en">You can request cancellation below 50% progress. Once half done, or after the preview, you cannot cancel and the agreed fee is due. No fee applies if we stop the work. <a href="{{ '/privacy/#cancel' | relative_url }}">Full rules</a></span></p></div>
-    </details>
-    <details class="more">
-      <summary><span class="bn">ফাইল কীভাবে পাঠাব?</span><span class="en">How do I send files?</span></summary>
-      <div class="more-body"><p><span class="bn">Google Drive-এর মতো সেবায় ফাইল তুলে লিংকটা অনুরোধ ফর্মে দিন। পাসওয়ার্ড, ব্যাংকের তথ্য বা NID নম্বর লিখবেন না।</span><span class="en">Upload to a service like Google Drive and paste the link in the request form. Never include passwords, bank details or ID numbers.</span></p></div>
-    </details>
-    <details class="more">
-      <summary><span class="bn">বিনা খরচে কিছু আছে?</span><span class="en">Is anything free?</span></summary>
-      <div class="more-body"><p><span class="bn">হ্যাঁ। <a href="{{ '/tools/' | relative_url }}">ফ্রি টুলস</a> পাতায় ইউনিকোড ও বিজয় কনভার্টার, ছবি কনভার্টার আর ইউনিট কনভার্টার আছে।</span><span class="en">Yes. The <a href="{{ '/tools/' | relative_url }}">free tools</a> page has Unicode and Bijoy, image and unit converters.</span></p></div>
-    </details>
-  </section>
-
-  {% if site.posts.size > 0 %}
-  <section>
-    <div class="h-head">
-      <h2><span class="bn">সাম্প্রতিক লেখা</span><span class="en">Latest articles</span></h2>
-      <p><a href="{{ '/explore/' | relative_url }}"><span class="bn">সব লেখা দেখুন →</span><span class="en">All articles →</span></a></p>
-    </div>
-    <ul class="h-list">
-      {% for post in site.posts limit: 4 %}
-      <li><a href="{{ post.url | relative_url }}"><b><span class="bn">{{ post.title }}</span><span class="en">{{ post.title_en | default: post.title }}</span></b><span class="meta">{{ post.date | date: "%d-%m-%Y" }}</span></a></li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
-  <section>
-    <div class="h-head">
-      <h2><span class="bn">tropelon-এর চার বিভাগ</span><span class="en">Four departments</span></h2>
-    </div>
-    <nav class="h-fam" aria-label="বিভাগ / Departments">
-      {% for f in site.family %}
-      <a style="--dept:var(--{{ f.key }})" href="{{ f.url }}"><b><span class="bn">{{ f.name_bn }}</span><span class="en">{{ f.name_en }}</span></b><span><span class="bn">{{ f.what_bn }}</span><span class="en">{{ f.what_en }}</span></span></a>
-      {% endfor %}
-    </nav>
-  </section>
-
-  <section class="h-end">
-    <div class="h-head">
-      <h2><span class="bn">একটা কাজ আটকে আছে?</span><span class="en">Stuck on a task?</span></h2>
-    </div>
-    <div class="h-cta">
-      <a class="h-b gold" href="{{ '/contact/' | relative_url }}"><span class="bn">এখনই লিখে পাঠান</span><span class="en">Tell us now</span></a>
-      <a class="h-b" href="{{ '/portfolio/' | relative_url }}"><span class="bn">কাজের নমুনা</span><span class="en">Sample work</span></a>
-    </div>
-  </section>
-
+<div class="tp-home">
+<h1><span class="bn">এক নাম, চারটি বিভাগ</span><span class="en">One name, four departments</span></h1>
+<svg viewBox="-693 -560 1386 1200" role="group" aria-label="tropelon-এর বিভাগ">
+<rect x="-693" y="-560" width="1386" height="1200" rx="60" fill="#f4f0fd"/>
+<defs><path id="tpT" d="M124 905C124 850 162 798 240 778C330 758 480 728 565 728C615 728 645 755 668 790C705 850 745 915 762 972Q768 995 768 1040V1222C680 1230 530 1224 440 1218C340 1208 268 1172 222 1122C175 1065 124 975 124 905Z"/><path id="tpB" d="M315 1242C450 1234 640 1240 768 1254V1478C740 1565 665 1668 600 1722C550 1762 505 1776 435 1776C370 1776 315 1758 272 1720C195 1648 112 1555 112 1480C112 1375 205 1252 315 1242Z"/></defs>
+<g class="tp-o">
+<g transform="translate(-333 -228)"><g class="tp-u"><g transform="translate(-450 -990)"><a href="{{ '/studio/' | relative_url }}" aria-label="Studio"><use href="#tpT" x="-14" y="14" fill="#7b14e8"/><use href="#tpT" fill="#e79cfb"/><path class="tp-run" pathLength="100" stroke="#ff2fa8" d="M124 905C124 850 162 798 240 778C330 758 480 728 565 728C615 728 645 755 668 790C705 850 745 915 762 972Q768 995 768 1040V1222C680 1230 530 1224 440 1218C340 1208 268 1172 222 1122C175 1065 124 975 124 905Z"/><rect x="320" y="860" width="190" height="95" rx="16" fill="#22107a"/><path class="tp-k" d="M305 852L505 805L514 832L312 878Z" fill="#22107a"/><path class="tp-c tp-z" d="M388 882L440 908L388 934Z" fill="#fff"/><g class="tp-c tp-s"><circle cx="555" cy="915" r="52" fill="#8f6cf0"/><g fill="#22107a"><circle cx="555" cy="889" r="13"/><circle cx="529" cy="915" r="13"/><circle cx="581" cy="915" r="13"/><circle cx="555" cy="941" r="13"/></g></g><text x="450" y="1035" font-size="56" font-weight="700">Studio</text><text class="bn" x="450" y="1095" font-size="34">ভিডিও ও ডিজাইন</text><text class="en" x="450" y="1095" font-size="34">Video &amp; design</text><circle cx="453" cy="1165" r="34" fill="#4310b0"/><path d="M436 1165H468M456 1153L468 1165L456 1177" stroke="#fff" stroke-width="7" fill="none"/></a></g></g></g>
+<g transform="translate(333 -228)"><g class="tp-u"><g transform="translate(-1116 -990)"><a href="https://tropelon.blogspot.com" aria-label="Blog Post"><g transform="translate(1566 0) scale(-1 1)"><use href="#tpT" x="-14" y="14" fill="#1550d8"/><use href="#tpT" fill="#9fd2fd"/><path class="tp-run" pathLength="100" stroke="#0047ff" d="M124 905C124 850 162 798 240 778C330 758 480 728 565 728C615 728 645 755 668 790C705 850 745 915 762 972Q768 995 768 1040V1222C680 1230 530 1224 440 1218C340 1208 268 1172 222 1122C175 1065 124 975 124 905Z"/></g><rect x="1010" y="780" width="175" height="180" rx="16" fill="#fff" stroke="#2668f0" stroke-width="10"/><g stroke="#2668f0" stroke-width="13" stroke-linecap="round" fill="none"><path class="tp-w" pathLength="100" style="animation-delay:0.0s" d="M1045 822H1110"/><path class="tp-w" pathLength="100" style="animation-delay:0.3s" d="M1045 855H1150"/><path class="tp-w" pathLength="100" style="animation-delay:0.6s" d="M1045 888H1150"/><path class="tp-w" pathLength="100" style="animation-delay:0.9s" d="M1045 921H1115"/></g><path class="tp-f" d="M1140 958L1158 915L1256 814Q1278 802 1288 824L1183 935Z" fill="#1736c8"/><text x="1116" y="1035" font-size="56" font-weight="700">Blog Post</text><text class="bn" x="1116" y="1095" font-size="34">লেখা ও আর্টিকেল</text><text class="en" x="1116" y="1095" font-size="34">Articles</text><circle cx="1113" cy="1165" r="34" fill="#0a5cf5"/><path d="M1096 1165H1128M1116 1153L1128 1165L1116 1177" stroke="#fff" stroke-width="7" fill="none"/></a></g></g></g>
+<g transform="translate(-343 292)"><g class="tp-u"><g transform="translate(-440 -1510)"><a href="https://tropelon-bd.blogspot.com" aria-label="Blog Learning"><use href="#tpB" x="-6" y="34" fill="#128a2a"/><use href="#tpB" fill="#c4f7a0"/><path class="tp-run" pathLength="100" stroke="#00a81c" d="M315 1242C450 1234 640 1240 768 1254V1478C740 1565 665 1668 600 1722C550 1762 505 1776 435 1776C370 1776 315 1758 272 1720C195 1648 112 1555 112 1480C112 1375 205 1252 315 1242Z"/><g class="tp-f" fill="#22107a"><path d="M430 1300L560 1350L430 1400L300 1350Z"/><path d="M352 1378V1420Q430 1458 508 1420V1378L430 1408Z"/><path d="M534 1360V1440" stroke="#f5a300" stroke-width="12"/></g><g class="tp-c tp-p"><circle cx="240" cy="1350" r="30" fill="#ffc21a"/><rect x="228" y="1378" width="24" height="20" rx="5" fill="#22107a"/></g><text class="tp-c tp-p" style="animation-delay:.8s;fill:#e8467c" x="625" y="1360" font-size="70" font-weight="700">অ</text><text class="tp-c tp-p" style="animation-delay:1.6s;fill:#0a5cf5" x="640" y="1450" font-size="60" font-weight="700">A+</text><text x="440" y="1540" font-size="54" font-weight="700">Blog Learning</text><text class="bn" x="440" y="1600" font-size="34">শিক্ষা ও পড়াশোনা</text><text class="en" x="440" y="1600" font-size="34">Study resources</text><circle cx="440" cy="1690" r="34" fill="#0d9b22"/><path d="M423 1690H455M443 1678L455 1690L443 1702" stroke="#fff" stroke-width="7" fill="none"/></a></g></g></g>
+<g transform="translate(343 292)"><g class="tp-u"><g transform="translate(-1126 -1510)"><a href="https://tropelon.web.app" aria-label="Apps"><g transform="translate(1566 0) scale(-1 1)"><use href="#tpB" x="-6" y="34" fill="#f55c00"/><use href="#tpB" fill="#ffcb85"/><path class="tp-run" pathLength="100" stroke="#ff2a00" d="M315 1242C450 1234 640 1240 768 1254V1478C740 1565 665 1668 600 1722C550 1762 505 1776 435 1776C370 1776 315 1758 272 1720C195 1648 112 1555 112 1480C112 1375 205 1252 315 1242Z"/></g><rect x="1055" y="1265" width="145" height="215" rx="28" fill="#22107a"/><rect class="tp-c tp-p" style="animation-delay:0.0s" x="1075" y="1300" width="45" height="45" rx="11" fill="#8cf23a"/><rect class="tp-c tp-p" style="animation-delay:0.4s" x="1135" y="1300" width="45" height="45" rx="11" fill="#35c3ff"/><rect class="tp-c tp-p" style="animation-delay:0.8s" x="1075" y="1362" width="45" height="45" rx="11" fill="#ffc21a"/><rect class="tp-c tp-p" style="animation-delay:1.2s" x="1135" y="1362" width="45" height="45" rx="11" fill="#ff5ca8"/><g class="tp-f"><circle cx="1255" cy="1350" r="30" fill="#fff"/><path d="M1255 1335V1362M1243 1352L1255 1364L1267 1352" stroke="#f55c00" stroke-width="8" fill="none"/></g><text x="1126" y="1540" font-size="56" font-weight="700">Apps</text><text class="bn" x="1126" y="1600" font-size="34">অ্যাপ ডাউনলোড</text><text class="en" x="1126" y="1600" font-size="34">Download apps</text><circle cx="1126" cy="1690" r="34" fill="#f75a00"/><path d="M1109 1690H1141M1129 1678L1141 1690L1129 1702" stroke="#fff" stroke-width="7" fill="none"/></a></g></g></g>
+</g>
+<g style="pointer-events:none">
+<circle class="tp-wave" r="155"/><circle class="tp-wave" r="155" style="animation-delay:1.2s"/>
+<g class="tp-s"><circle r="182" fill="none" stroke="#ff4fc3" stroke-width="12" stroke-dasharray="60 34"/><circle r="182" fill="none" stroke="#ffc21a" stroke-width="12" stroke-dasharray="20 74"/></g>
+<circle r="162" fill="#fff"/>
+<g class="tp-c tp-z"><rect x="-135" y="-135" width="270" height="270" rx="56" fill="#181a3d"/><path fill="#f5b81f" transform="translate(-783 -1218)" d="M783 1212L757 1155Q751 1145 760 1136L783 1113L806 1136Q815 1145 809 1155Z M774 1212L702 1140V1184Q704 1204 728 1206Z M792 1212L864 1140V1184Q862 1204 838 1206Z M774 1224L702 1304V1256Q704 1234 728 1232Z M792 1224L864 1304V1256Q862 1234 838 1232Z M783 1238C770 1262 757 1278 757 1295C757 1328 809 1328 809 1295C809 1278 796 1262 783 1238Z"/></g>
+</g>
+</svg>
 </div>
