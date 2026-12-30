@@ -13,7 +13,7 @@
   {% feed_meta %}
   {%- comment -%} ফ্যাভিকন: Google সার্চের ফলাফলে SVG দেখায় না, তাই PNG আগে। ব্রাউজারের ট্যাবে SVG-ই দেখাবে। {%- endcomment -%}
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/icon-192.png' | relative_url }}">
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/logo.svg' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48 96x96 144x144">
   <link rel="apple-touch-icon" href="{{ '/assets/icon-192.png' | relative_url }}">
   {%- comment -%} শুধু হোমপেজে: ব্র্যান্ডের পরিচয় (সার্চ ইঞ্জিনকে জানায় tropelon কী, আর কোন প্রোফাইলগুলো এর নিজের)। {%- endcomment -%}
   {% if page.url == '/' %}
