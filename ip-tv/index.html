@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropelon IPTV — Home &amp; Live TV</title>
+<link rel="icon" href="assets/icon.jpg">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{
+colors:{live:'#EF4444','on-live':'#1C1C1C',signal:'#10B981','dark-primary':'#92D9FF','dark-on-primary':'#003548','dark-secondary-container':'#1D4E64','dark-on-secondary-container':'#91BFD9','dark-surface':'#0E1418','dark-surface-container-lowest':'#090F12','dark-surface-container-low':'#161C20','dark-surface-container':'#1A2024','dark-surface-container-high':'#252B2F','dark-on-surface':'#DDE3E8','dark-on-surface-variant':'#BCC8D1','dark-outline-variant':'#3D484F'},
+borderRadius:{sm:'6px',DEFAULT:'12px',md:'16px',lg:'20px',full:'9999px'},
+spacing:{'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'16px','gutter-lg':'24px'},
+fontFamily:{display:['"Red Hat Display"','sans-serif'],headline:['"Red Hat Display"','sans-serif'],title:['Commissioner','sans-serif'],body:['Commissioner','sans-serif'],label:['Commissioner','sans-serif'],mono:['"Source Code Pro"','monospace']},
+fontSize:{'display-lg-mobile':['28px',{lineHeight:'34px',letterSpacing:'-0.25px',fontWeight:'700'}],'headline-md':['20px',{lineHeight:'26px',fontWeight:'600'}],'title-md':['16px',{lineHeight:'22px',fontWeight:'600'}],'body-md':['14px',{lineHeight:'21px'}],'label-lg':['14px',{lineHeight:'20px',fontWeight:'600'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'500'}],'mono-sm':['12px',{lineHeight:'16px',fontWeight:'500'}]}
+}}};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Commissioner:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;overflow:hidden;white-space:nowrap;line-height:1!important}[hidden]{display:none!important}</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col max-w-[430px] mx-auto">
+
+<header class="sticky top-0 z-30 px-gutter-md py-3 bg-dark-surface/95 backdrop-blur-sm border-b border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+ <div class="flex items-center gap-gutter-xs"><img src="assets/icon.jpg" alt="" class="w-9 h-9 rounded-sm object-cover border border-dark-outline-variant"><span class="font-headline text-headline-md">Tropelon</span></div>
+ <div class="flex items-center gap-gutter-xs">
+  <button id="source-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container text-label-sm"><span class="w-2 h-2 rounded-full bg-signal"></span><span id="source-label">Tropelon VIP</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button>
+  <button id="search-btn" type="button" aria-label="Search channels" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant"><span class="material-symbols-outlined text-[18px]">search</span></button>
+ </div>
+</header>
+
+<main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-lg pb-24">
+ <input id="search" type="search" hidden placeholder="চ্যানেল খুঁজুন" class="w-full rounded-full bg-dark-surface-container border-dark-outline-variant text-body-md">
+
+ <section class="relative rounded-md overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest min-h-[240px] flex items-end">
+  <img src="assets/hero.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/75 to-dark-surface-container-lowest/10"></div>
+  <div class="relative z-10 p-gutter-md w-full flex flex-col gap-gutter-sm">
+   <div class="flex items-center gap-gutter-xs"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-live text-on-live text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-on-live"></span>LIVE</span></div>
+   <h1 class="font-display text-display-lg-mobile">Red Bull TV</h1>
+   <p class="text-body-md text-dark-on-surface-variant">Tropelon Sports · Free Live</p>
+   <div class="flex items-center gap-gutter-sm pt-1">
+    <button id="hero-watch" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded-full bg-dark-primary text-dark-on-primary text-label-lg"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1">play_arrow</span>Watch Live</button>
+    <button id="playlist-btn" type="button" class="px-gutter-md py-2.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-label-lg">Playlist</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="live" class="flex flex-col gap-gutter-sm scroll-mt-20">
+  <div class="flex items-center justify-between"><h2 class="font-headline text-headline-md">Live TV Channels</h2><button id="see-all" type="button" class="text-label-sm text-dark-primary">See All</button></div>
+  <div id="chips" class="flex items-center gap-gutter-xs overflow-x-auto pb-1" role="group" aria-label="Channel categories"></div>
+  <div id="list" class="grid grid-cols-1 gap-gutter-sm"></div>
+ </section>
+
+ <section id="movies" class="flex flex-col gap-gutter-sm scroll-mt-20">
+  <h2 class="font-headline text-headline-md">Movies &amp; Series</h2>
+  <div id="posters" class="grid grid-cols-2 gap-gutter-sm"></div>
+  <div id="platforms" class="grid grid-cols-1 gap-gutter-sm"></div>
+ </section>
+
+ <footer class="pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+  <div class="flex items-center gap-gutter-xs"><img src="assets/icon.jpg" alt="" class="w-5 h-5 rounded-sm"><span class="text-label-sm">Powered by Tropelon</span></div>
+  <div class="flex flex-col gap-1 text-body-md text-dark-on-surface-variant"><a href="mailto:info@tropelon.2bd.net">info@tropelon.2bd.net</a><a href="https://tropelon.2bd.net/">https://tropelon.2bd.net/</a></div>
+ </footer>
+</main>
+
+<nav class="sticky bottom-0 z-30 bg-dark-surface-container-low/95 backdrop-blur-sm border-t border-dark-outline-variant px-2 py-2 grid grid-cols-5 text-dark-on-surface-variant">
+ <button id="nav-home" type="button" class="flex flex-col items-center gap-0.5 text-dark-primary"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1">home</span><span class="text-label-sm">Home</span></button>
+ <button id="nav-live" type="button" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[22px]">live_tv</span><span class="text-label-sm">Live TV</span></button>
+ <button id="nav-epg" type="button" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[22px]">calendar_view_day</span><span class="text-label-sm">EPG</span></button>
+ <button id="nav-movies" type="button" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[22px]">movie</span><span class="text-label-sm">Movies</span></button>
+ <button id="nav-list" type="button" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[22px]">playlist_play</span><span class="text-label-sm">Playlists</span></button>
+</nav>
+</div>
+
+<div id="modal" hidden class="fixed inset-0 z-40 flex items-end justify-center bg-dark-surface-container-lowest/80 backdrop-blur-sm">
+ <div class="w-full max-w-[430px] max-h-[85vh] overflow-y-auto rounded-t-lg bg-dark-surface-container border-t border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+  <div class="flex items-center justify-between"><h2 class="font-headline text-headline-md">Playlists &amp; Sources</h2><button id="close-modal" type="button" aria-label="Close" class="w-9 h-9 rounded-full bg-dark-surface-container-high"><span class="material-symbols-outlined text-[18px]">close</span></button></div>
+  <form id="add-form" class="flex flex-col gap-gutter-xs">
+   <p class="font-title text-title-md">নিজের ভিডিও / প্ল্যাটফর্ম যোগ করুন</p>
+   <input id="a-name" required placeholder="নাম" class="rounded-sm bg-dark-surface-container-high border-dark-outline-variant text-body-md">
+   <input id="a-cat" placeholder="ক্যাটাগরি (Sports, News…)" class="rounded-sm bg-dark-surface-container-high border-dark-outline-variant text-body-md">
+   <input id="a-url" required type="url" placeholder="লিংক (m3u8 / mp4 / YouTube / ওয়েবসাইট)" class="rounded-sm bg-dark-surface-container-high border-dark-outline-variant text-body-md">
+   <button class="py-2.5 rounded-full bg-dark-primary text-dark-on-primary text-label-lg">যোগ করুন</button>
+  </form>
+  <p class="font-title text-title-md pt-2">M3U প্লেলিস্ট</p>
+  <input id="m3u-url" type="url" placeholder="M3U লিংক" class="rounded-sm bg-dark-surface-container-high border-dark-outline-variant text-body-md">
+  <button id="m3u-btn" type="button" class="py-2.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-label-lg">Load M3U Playlist</button>
+  <input id="m3u-file" type="file" accept=".m3u,.m3u8" class="text-label-sm">
+  <div id="mine-list" class="flex flex-col gap-gutter-xs"></div>
+ </div>
+</div>
+
+<div id="player" hidden class="fixed inset-0 z-50 bg-black flex flex-col justify-center">
+ <div class="w-full max-w-4xl mx-auto flex flex-col gap-gutter-sm">
+  <div class="flex items-center justify-between px-gutter-md"><h2 id="p-title" class="font-title text-title-md truncate"></h2><button id="p-close" type="button" aria-label="Close player" class="w-9 h-9 rounded-full bg-dark-surface-container-high"><span class="material-symbols-outlined text-[18px]">close</span></button></div>
+  <div id="stage" class="w-full aspect-video bg-dark-surface-container-lowest"></div>
+  <p id="p-msg" class="px-gutter-md text-body-md text-live"></p>
+  <a id="p-open" target="_blank" rel="noopener noreferrer" class="px-gutter-md text-label-sm text-dark-primary">নতুন ট্যাবে খুলুন ↗</a>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script src="assets/app.js"></script>
+</body></html>
